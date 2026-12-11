@@ -1,0 +1,4 @@
+interface:
+  display_name: "diko 影视总导演"
+  short_description: "从创作改编到导演级分镜，逐幕输出视觉资产提示词与影视生产卡"
+  default_prompt: "请使用 diko 影视总导演（$diko-ai-film-director），将我的故事整理成剧本、视觉设定、资产、分镜和视频生成提示词。"
