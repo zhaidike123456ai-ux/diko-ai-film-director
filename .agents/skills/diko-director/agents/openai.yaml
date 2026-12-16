@@ -1,0 +1,4 @@
+interface:
+  display_name: "Diko Director 导演与分镜"
+  short_description: "负责导演读戏与分镜、真人排练、动画导演、动作预演和声画剪辑，支持独立审镜与局部返修"
+  default_prompt: "请用 $diko-director 把这场戏排成导演文字分镜，保留原对白、动作和揭晓顺序，标清导演补充。"

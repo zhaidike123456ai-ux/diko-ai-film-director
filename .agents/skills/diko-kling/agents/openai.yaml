@@ -1,0 +1,4 @@
+interface:
+  display_name: "Diko Kling 可灵 4.5 Preview"
+  short_description: "按分镜写可灵纯文生或单首帧图生视频提示词，校准动作、镜头和声画节奏"
+  default_prompt: "请用 $diko-kling 按我选定的输入方式，把定稿分镜转成可直接复制的可灵视频提示词。"

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Diko Seedance 视频提示词"
+  short_description: "把分镜转成即梦视频执行稿和生产卡，校准资产、表演、声画与跨段接点"
+  default_prompt: "用 $diko-seedance 把这版分镜转成可复制的即梦视频提示词，按本场节奏选择时间码或动作接点。"
