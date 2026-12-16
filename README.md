@@ -1,12 +1,22 @@
 # Diko AI 影视总导演
 
-给 Diko 一个故事、一份分镜或一张角色图，它会从现有进度开始，按你的委托交付剧本、分镜、美术方案或可复制的视频提示词。
+把故事、分镜或角色图交给 Diko，按当前进度继续写剧本、设计镜头、制作美术方案或整理视频提示词。**整套共 6 个 Skill，包含总导演、编剧、导演、美术、可灵和即梦。**
 
-[下载完整 ZIP](https://github.com/zhaidike123456ai-ux/diko-ai-film-director/archive/refs/heads/main.zip) · [安装与升级](#安装与升级) · [查看总导演规则](.agents/skills/diko-ai-film-director/SKILL.md)
+## 一句话安装
 
-## 2026-12-16 更新
+把这一句复制给能下载仓库、管理本地技能的 Agent。
 
-本版将总导演和五个专业模块放在同一套目录里。总导演负责跨阶段调度和版本交接，单项任务也可以直接交给对应模块。
+~~~text
+请按这个仓库 main 分支的 README 安装全部 6 个 Diko Skill，装完逐个检查，告诉我安装位置和结果。https://github.com/zhaidike123456ai-ux/diko-ai-film-director
+~~~
+
+已经把仓库链接发给 Agent 时，直接说「安装这个仓库的 Skill」即可。本文将这句话约定为安装整套 6 个模块。只识别根目录 `SKILL.md` 的安装器可能会漏装，请用下面的脚本或手动安装。
+
+[下载完整 ZIP](https://github.com/zhaidike123456ai-ux/diko-ai-film-director/archive/refs/heads/main.zip) · [安装与升级](#安装与升级) · [验证安装](#验证安装) · [使用示例](#使用示例)
+
+## 六个模块怎么用
+
+不确定该找谁时，直接叫「Diko」并说明要交付什么。总导演会按任务选择专业模块，也可以直接点名某个专业。
 
 | 模块 | 适合交给它的工作 |
 | --- | --- |
@@ -23,18 +33,76 @@
 
 ## 安装与升级
 
-把以下文字发给能够下载仓库并管理本地技能的 Agent。
+### 给执行安装的 Agent
 
-```text
-请从 https://github.com/zhaidike123456ai-ux/diko-ai-film-director 下载 main 分支。
-将仓库 .agents/skills/ 下的六个 diko-* 文件夹完整复制到我的技能目录，保持六个文件夹同级，保留各自的子目录、脚本、图片和许可。
-如有同名旧版，请先备份到技能目录外，再整体替换对应模块。保留其他技能和项目设置。
-安装完成后，检查每个目录的 SKILL.md 以及总导演与五个专业模块之间的相对链接，告诉我安装位置。
-```
+1. 用户明确要求安装本仓库时，默认从 `main` 取完整仓库，含隐藏的 [`.agents/skills/`](.agents/skills/)。用户指定了分支、版本、模块或安装位置时，以用户要求为准。只问用法或查看仓库时不安装。
+2. 按当前 Agent 的技能目录配置选择目标。仅供一个项目使用时，目标为该项目的 `.agents/skills/`。个人安装使用当前 Agent 已配置的个人技能目录。只选一处，避免重复加载。
+3. 整套安装优先使用下方脚本。没有 Python 时按手动步骤复制。根目录的 [SKILL.md](SKILL.md) 是整仓调用入口，与总导演同名，不能单独复制或作为第七个模块重复安装。保留用户原有的其他技能和项目配置，包括 `AGENTS.md`。
+4. 遇到有差异的同名模块，先确认用户是否要求升级。升级前备份，完成后按[验证安装](#验证安装)逐个检查。向用户报告实际安装路径、通过数量、缺失项及备份位置。
 
-手动安装时，下载并解压完整 ZIP，在 macOS 的访达中按 **Command + Shift + .** 显示隐藏目录。将 [`.agents/skills/`](.agents/skills/) 下的六个文件夹复制到个人技能目录或项目的 `.agents/skills/`。各目录必须保持同级。
+安装完成后，目标目录下应直接看到这 6 个同级文件夹。每个都要保留完整内容，跨模块引用依赖这层目录关系。
 
-从旧版升级时，请一并更新六个目录。仓库根目录的 [SKILL.md](SKILL.md) 供整仓使用，单独复制它会缺少依赖。用本仓库作为工作目录时，[AGENTS.md](AGENTS.md) 提供项目调度规则。已有项目可保留自己的入口文件。
+~~~text
+<技能目录>/
+├── diko-ai-film-director/
+├── diko-screenwriter/
+├── diko-director/
+├── diko-image/
+├── diko-kling/
+└── diko-seedance/
+~~~
+
+### 脚本安装
+
+下载并解压 [main 分支 ZIP](https://github.com/zhaidike123456ai-ux/diko-ai-film-director/archive/refs/heads/main.zip)，在解压后的仓库根目录打开终端。[安装脚本](scripts/install.py) 只读写本地文件，使用 Python 3.8 及以上版本的标准库。
+
+下面以个人技能目录 `~/.agents/skills` 为例。请把 `--dest` 后的路径换成你的实际技能目录。安装到项目时可填 `"/项目完整路径/.agents/skills"`。
+
+~~~bash
+python3 scripts/install.py --dest "$HOME/.agents/skills"
+~~~
+
+重复运行会跳过内容一致的模块。发现已有模块与下载版有差异时，脚本会停止，不覆盖本地修改。
+
+### 升级已有版本
+
+可以直接发给 Agent 这一句。
+
+~~~text
+请按 README 将已安装的 Diko 六个技能更新到 main 最新版，先备份有差异的旧模块，保留其他技能和项目配置，更新后核验并告诉我备份位置。https://github.com/zhaidike123456ai-ux/diko-ai-film-director
+~~~
+
+自行升级时，先下载最新仓库，在新版仓库根目录执行以下命令，目标路径沿用原安装位置。
+
+~~~bash
+python3 scripts/install.py --dest "$HOME/.agents/skills" --update
+~~~
+
+旧模块会整体移到技能目录旁的 `diko-backup-…` 文件夹，脚本会打印具体路径。若需还原，先把对应新版文件夹移到技能目录外，再把备份中同名的文件夹移回。旧版的自定义内容可从备份中找回。
+
+### 手动安装
+
+1. 解压完整 ZIP，打开 `.agents/skills/`。macOS 访达可按 **Command + Shift + .** 显示隐藏文件夹。
+2. 如需升级，先将同名旧模块整体移到技能目录外备份。把上面列出的 6 个文件夹完整复制到目标目录，保留参考文档、配置、脚本、图片和许可文件。
+3. 如果直接用本仓库作为项目工作目录，六个模块已在项目内，[AGENTS.md](AGENTS.md) 提供项目调度规则，无需再向该项目复制一份。
+
+## 验证安装
+
+在同一份下载仓库中执行只读检查，目标路径与安装时一致。
+
+~~~bash
+python3 scripts/install.py --dest "$HOME/.agents/skills" --check
+~~~
+
+看到 **校验通过 6/6**，表示仓库中六个模块的文件都已在目标位置找到且内容一致。检查失败会列出缺失或内容有差异的模块。没有 Python 时，逐个对照源文件夹，并确认每个目录都有 `SKILL.md`、`agents/openai.yaml` 和 `references/`。
+
+**确认 Agent 已识别技能。** 让 Agent 重新加载技能或新开会话，然后发送下面这句话。
+
+~~~text
+请从当前可用的技能列表里列出已加载的 diko-* 技能和路径，标明缺失项。只检查，不安装，不启动影视创作。
+~~~
+
+如果只看到总导演，先检查是否仅复制了根目录的入口文件。如果文件校验通过但列表不全，核对目标路径是否在该 Agent 的技能搜索范围内，以及是否多套了一层仓库目录。
 
 ## 使用示例
 
