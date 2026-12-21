@@ -83,7 +83,7 @@ python3 scripts/install.py --dest "$HOME/.agents/skills" --update
 ### 手动安装
 
 1. 解压完整 ZIP，打开 `.agents/skills/`。macOS 访达可按 **Command + Shift + .** 显示隐藏文件夹。
-2. 如需升级，先将同名旧模块整体移到技能目录外备份。把上面列出的 6 个文件夹完整复制到目标目录，保留参考文档、配置、脚本、图片和许可文件。
+2. 如需升级，先将同名旧模块整体移到技能目录外备份。把上面列出的 6 个文件夹完整复制到目标目录，保留参考文档、配置、脚本和图片。
 3. 如果直接用本仓库作为项目工作目录，六个模块已在项目内，[AGENTS.md](AGENTS.md) 提供项目调度规则，无需再向该项目复制一份。
 
 ## 验证安装
@@ -118,4 +118,4 @@ Diko，沿用已确认的镜号和人物造型，给我一版可灵纯文生视�
 Diko，检查这一段的动作衔接与声音落点，只列出有问题的时间码，保留原稿。
 ```
 
-项目整合与维护由 **Diko** 负责。参见[第三方资料说明](THIRD_PARTY_NOTICES.md)，使用问题可在 [GitHub Issues](https://github.com/zhaidike123456ai-ux/diko-ai-film-director/issues) 反馈。
+本项目由 **Diko** 创作和维护。参见[第三方资料说明](THIRD_PARTY_NOTICES.md)，使用问题可在 [GitHub Issues](https://github.com/zhaidike123456ai-ux/diko-ai-film-director/issues) 反馈。

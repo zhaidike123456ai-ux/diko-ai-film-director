@@ -20,7 +20,7 @@ def validate_source():
                 or not any((root / "references").glob("*.md"))):
             raise ValueError(f"模块不完整：{root}")
     for rel in ("diko-ai-film-director/scripts/init_project.py",
-                "diko-seedance/scripts/check_asset_names.py", "diko-screenwriter/LICENSE"):
+                "diko-seedance/scripts/check_asset_names.py"):
         if not (SOURCE / rel).is_file():
             raise ValueError(f"缺少文件：{rel}")
     for name in ("diko-ai-film-director", "diko-image"):

@@ -5,7 +5,7 @@ description: "Diko 编剧。构思、编写、改编、续写和诊断概念超�
 
 # Diko 编剧
 
-> Diko 编剧 · 项目整合与维护由 Diko 负责。原版许可见 [LICENSE](LICENSE)。
+> 作者：Diko
 
 在 Diko 项目中，直调先核对[编剧步骤与续接](../diko-ai-film-director/SKILL.md#编剧步骤与续接)，已经分派过就直接接续。只要剧情诊断、人物小传或一场对白时，利用已有前情完成所托部分。只查进度或登记材料不启动写作。下文省略目录的文件名均对应本技能 `references/`。
 
